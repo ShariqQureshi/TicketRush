@@ -1,0 +1,29 @@
+### Variables (VS Code REST Client / Visual Studio / Rider)
+@base = http://localhost:8080
+@key = change-me-client-key
+@admin = change-me-admin-key
+
+### Show details (Redis -> SQL fallback). Look at the X-Data-Source response header.
+GET {{base}}/api/shows/4
+
+### Reserve seats (202 Accepted + status URL)
+POST {{base}}/api/shows/4/reservations
+Content-Type: application/json
+X-Api-Key: {{key}}
+Idempotency-Key: demo-fan-42-attempt-1
+
+{ "fanId": "fan-42", "seats": 2 }
+
+### Reservation status (paste the requestId from the previous response)
+GET {{base}}/api/reservations/00000000-0000-0000-0000-000000000000
+X-Api-Key: {{key}}
+
+### Admin: release 50 more seats (SQL updated, Redis refreshed immediately)
+POST {{base}}/api/admin/shows/4/seats
+Content-Type: application/json
+X-Api-Key: {{admin}}
+
+{ "seats": 50 }
+
+### Health
+GET {{base}}/health/ready
