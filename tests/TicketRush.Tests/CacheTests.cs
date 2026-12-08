@@ -88,7 +88,7 @@ public class ShowCacheTests
         Assert.Null(show);
         Assert.Equal(DataSource.Cache, source);
         Assert.Equal(1, shows.Reads);
-        Assert.Equal(TimeSpan.FromSeconds(30) >= cache.Data[ShowCache.Key(404)].Ttl, true);
+        Assert.True(cache.Data[ShowCache.Key(404)].Ttl <= TimeSpan.FromSeconds(30), "negative entries must expire quickly");
     }
 
     [Fact]
